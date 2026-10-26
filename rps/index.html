@@ -4,29 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>손 가위바위보</title>
-<meta name="theme-color" content="#18203a">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
 <style>
-/* Layout: a scoreboard — score strip on top, two "hands" facing off (camera vs. app), one big call/action bar below. */
+/* Layout: a scoreboard — score strip on top, two "hands" facing off (camera vs. app), one big call/action bar below.
+   Look: white paper, coffee-brown type, oat-beige surfaces. */
 :root{
-  --night:#18203a;      /* background */
-  --panel:#222c4d;      /* surfaces */
-  --line:#34406a;
-  --chalk:#f3f1ea;      /* text */
-  --chalk-soft:#a9b0cc;
-  --you:#52d3c4;        /* player side */
-  --cpu:#ff7a59;        /* app side */
-  --call:#ffd23f;       /* countdown / highlight */
-  --ink:#3be36b;        /* air-writing trace */
-  --font-display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  color-scheme:dark;
+  --bg:#ffffff;         /* background */
+  --panel:#f8f2ea;      /* oat surfaces */
+  --line:#e6d8c6;
+  --text:#5a3e2b;       /* coffee brown */
+  --text-soft:#8f7660;  /* latte */
+  --shade:#3b2a1f;      /* dark roast, for edges over video */
+  --you:#7a4f32;        /* player side: cocoa */
+  --cpu:#b8875a;        /* app side: caramel */
+  --call:#a0612f;       /* countdown / main button */
+  --ink:#3be36b;        /* air-writing trace (on video) */
+  --ink-text:#2f8a4c;   /* the same green, dark enough to read on white */
+  --font-display:"Gowun Batang","AppleMyungjo","Batang",serif;
+  --font-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--night);color:var(--chalk);font-family:var(--font-body);font-size:16px;line-height:1.5;
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 24px)}
 button{font:inherit;cursor:pointer}
@@ -35,20 +38,20 @@ button:focus-visible{outline:3px solid var(--call);outline-offset:3px}
 .wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,5vw,36px);margin:0;letter-spacing:.02em;text-wrap:balance}
-.status{color:var(--chalk-soft);font-size:14px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5vw,36px);margin:0;letter-spacing:.02em;text-wrap:balance}
+.status{color:var(--text-soft);font-size:14px}
 
 /* score strip */
 .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
   background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .score .side{display:flex;flex-direction:column;gap:2px}
 .score .side.cpu{text-align:right}
-.score .label{font-size:12px;letter-spacing:.12em;color:var(--chalk-soft)}
-.score .num{font-family:var(--font-display);font-size:clamp(36px,8vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.score .label{font-size:12px;letter-spacing:.12em;color:var(--text-soft)}
+.score .num{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,8vw,52px);line-height:1;font-variant-numeric:tabular-nums}
 .score .you .num{color:var(--you)}
 .score .cpu .num{color:var(--cpu)}
-.score .mid{text-align:center;color:var(--chalk-soft);font-size:14px;font-variant-numeric:tabular-nums}
-.score .mid b{display:block;font-family:var(--font-display);font-weight:400;font-size:22px;color:var(--chalk)}
+.score .mid{text-align:center;color:var(--text-soft);font-size:14px;font-variant-numeric:tabular-nums}
+.score .mid b{display:block;font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--text)}
 
 /* the face-off */
 .arena{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -56,23 +59,23 @@ h1{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,5vw,36px
   aspect-ratio:4/3;max-width:100%;transition:border-color .2s}
 .card.you{border-color:color-mix(in srgb,var(--you) 55%,var(--line))}
 .card.cpu{border-color:color-mix(in srgb,var(--cpu) 55%,var(--line))}
-.card.win{border-color:var(--call);box-shadow:0 0 0 4px color-mix(in srgb,var(--call) 30%,transparent)}
+.card.win{border-color:var(--call);box-shadow:0 0 0 4px color-mix(in srgb,var(--call) 22%,transparent)}
 .tag{position:absolute;top:10px;left:10px;z-index:3;font-size:12px;letter-spacing:.12em;font-weight:600;
-  padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--night) 75%,transparent)}
+  padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
 .card.you .tag{color:var(--you)}
 .card.cpu .tag{color:var(--cpu)}
 
 video,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #overlay{z-index:2;pointer-events:none}
 .cam-msg{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:12px;padding:24px;text-align:center;color:var(--chalk-soft)}
+  gap:12px;padding:24px;text-align:center;color:var(--text-soft)}
 .live{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--night) 78%,transparent);font-size:14px}
-.live strong{font-family:var(--font-display);font-weight:400;font-size:22px;color:var(--you)}
+  padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);font-size:14px}
+.live strong{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--you)}
 
-.hand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.hand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .hand .glyph{font-size:clamp(84px,18vw,140px);line-height:1}
-.hand .name{font-family:var(--font-display);font-size:28px;color:var(--cpu)}
+.hand .name{font-family:var(--font-display);font-weight:700;font-size:28px;color:var(--cpu)}
 .hand.shake .glyph{animation:shake .3s ease-in-out infinite}
 @keyframes shake{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-8deg)}}
 .hand.pop .glyph{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
@@ -80,39 +83,39 @@ video,#overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover
 
 /* call bar */
 .call{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.shout{font-family:var(--font-display);font-size:clamp(40px,10vw,72px);line-height:1.1;min-height:1.1em;color:var(--call);text-wrap:balance}
+.shout{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,10vw,72px);line-height:1.1;min-height:1.1em;color:var(--call);text-wrap:balance}
 .shout.win{color:var(--you)}
 .shout.lose{color:var(--cpu)}
-.shout.draw{color:var(--chalk)}
-.detail{color:var(--chalk-soft);min-height:1.5em;margin:0}
-.go{font-family:var(--font-display);font-size:24px;padding:14px 40px;border-radius:999px;border:0;
-  background:var(--call);color:var(--night);transition:transform .1s}
+.shout.draw{color:var(--text)}
+.detail{color:var(--text-soft);min-height:1.5em;margin:0}
+.go{font-family:var(--font-display);font-weight:700;font-size:22px;padding:14px 40px;border-radius:999px;border:0;
+  background:var(--call);color:var(--bg);transition:transform .1s}
 .go:active{transform:scale(.97)}
 .go:disabled{opacity:.45;cursor:default}
-.secondary{background:none;border:1px solid var(--line);color:var(--chalk-soft);border-radius:999px;padding:6px 16px;font-size:14px}
+.secondary{background:none;border:1px solid var(--line);color:var(--text-soft);border-radius:999px;padding:6px 16px;font-size:14px}
 .cam-msg .go{font-size:18px;padding:10px 24px}
 
 .history{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:28px}
-.history span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--chalk-soft)}
+.history span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-soft)}
 .history .w{border-color:var(--you);color:var(--you)}
 .history .l{border-color:var(--cpu);color:var(--cpu)}
 
-.help{color:var(--chalk-soft);font-size:14px;margin:0;text-align:center}
+.help{color:var(--text-soft);font-size:14px;margin:0;text-align:center}
 
 /* mode tabs */
 .tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);align-self:flex-start}
-.tabs button{border:0;background:none;color:var(--chalk-soft);padding:8px 18px;border-radius:999px;font-weight:600}
-.tabs button[aria-selected="true"]{background:var(--chalk);color:var(--night)}
+.tabs button{border:0;background:none;color:var(--text-soft);padding:8px 18px;border-radius:999px;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
 body[data-mode="write"] .only-rps,body[data-mode="rps"] .only-write{display:none!important}
 body[data-mode="write"] .arena{grid-template-columns:1fr;max-width:720px;width:100%;margin:0 auto}
 body[data-mode="write"] .card.you{border-color:color-mix(in srgb,var(--ink) 55%,var(--line))}
-body[data-mode="write"] .live strong{color:var(--ink)}
+body[data-mode="write"] .live strong{color:var(--ink-text)}
 
 /* write mode: the number that was read */
 .write{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.digits{font-family:var(--font-display);font-size:clamp(64px,16vw,120px);line-height:1;letter-spacing:.08em;color:var(--ink);
+.digits{font-family:var(--font-display);font-weight:700;font-size:clamp(64px,16vw,120px);line-height:1;letter-spacing:.08em;color:var(--text);
   min-height:1em;font-variant-numeric:tabular-nums}
-.digits.wait{color:var(--chalk-soft)}
+.digits.wait{color:var(--text-soft)}
 .meter{width:min(240px,60%);height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.hand.shake .glyph,.hand.pop .glyph{animation:none}}
@@ -236,7 +239,7 @@ function draw(lm) {
   if (mode === "write") {
     ctx.lineCap = ctx.lineJoin = "round";
     // dark edge first so the green line reads on any background
-    for (const [color, width, glow] of [[css.getPropertyValue("--night").trim(), 15, 0], [css.getPropertyValue("--ink").trim(), 9, 12]]) {
+    for (const [color, width, glow] of [[css.getPropertyValue("--shade").trim(), 15, 0], [css.getPropertyValue("--ink").trim(), 9, 12]]) {
       ctx.strokeStyle = ctx.shadowColor = color; ctx.lineWidth = width * devicePixelRatio; ctx.shadowBlur = glow * devicePixelRatio;
       for (const st of strokes) {
         ctx.beginPath();
