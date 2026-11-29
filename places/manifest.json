@@ -1,6 +1,6 @@
 {
-  "name": "자주 가는 곳",
-  "short_name": "자주 가는 곳",
+  "name": "지하철 출구 도우미",
+  "short_name": "지하철 출구 도우미",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

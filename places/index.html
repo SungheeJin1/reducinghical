@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>자주 가는 곳</title>
+<title>지하철 출구 도우미</title>
 <meta name="theme-color" content="#1f2a44">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
@@ -49,7 +49,7 @@ h1{margin:0 0 4px;color:#fff;font-weight:400;font-size:1.8rem}
 </head>
 <body>
 <main>
-  <h1>자주 가는 곳</h1>
+  <h1>지하철 출구 도우미</h1>
   <div id="list"></div>
 </main>
 <script>
@@ -59,10 +59,7 @@ const PLACES = [
   { name:"병원", when:"한 달에 한 번", stops:[{ station:"연산역", lines:[1,3], exit:1 }] },
   { name:"사상터미널", when:"", stops:[{ station:"사상역", lines:[2], exit:5 }] },
   { name:"피부과", when:"", stops:[{ station:"장전역", lines:[1], exit:4 }] },
-  { name:"가끔 가는 곳", when:"비정기", stops:[
-    { station:"구서역", lines:[1], exit:2 },
-    { station:"장전역", lines:[1], exit:4 }
-  ]}
+  { name:"가끔 가는 곳", when:"비정기", stops:[{ station:"구서역", lines:[1], exit:2 }] }
 ];
 const q = s => encodeURIComponent(`${s.station} ${s.exit}번출구`);
 const stop = s => `
