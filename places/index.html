@@ -45,6 +45,9 @@ h1{margin:0 0 4px;color:#fff;font-weight:400;font-size:1.8rem}
 .maps a:active{background:#eef0f5}
 .maps a:focus-visible{outline:3px solid var(--exit);outline-offset:2px}
 .or{font-size:.8rem;color:var(--ink-soft);text-align:center;margin:-4px 0}
+.fast{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.fast span{font-size:.9rem;color:var(--ink-soft);background:#eef0f5;border-radius:8px;padding:3px 8px}
+.fast b{font-weight:400;color:var(--ink);font-size:1.05rem;margin-left:4px}
 </style>
 </head>
 <body>
@@ -54,11 +57,11 @@ h1{margin:0 0 4px;color:#fff;font-weight:400;font-size:1.8rem}
 </main>
 <script>
 const LINES = { 1:"var(--line1)", 2:"var(--line2)", 3:"var(--line3)" };
-// Each place can be reached from one or more station exits.
+// Each place can be reached from one or more station exits. `fast` lists the quickest car-door to ride in, by boarding station.
 const PLACES = [
   { name:"병원", when:"한 달에 한 번", stops:[{ station:"연산역", lines:[1,3], exit:1 }] },
   { name:"사상터미널", when:"", stops:[{ station:"사상역", lines:[2], exit:5 }] },
-  { name:"피부과", when:"", stops:[{ station:"장전역", lines:[1], exit:4 }] },
+  { name:"피부과", when:"", stops:[{ station:"장전역", lines:[1], exit:4, fast:[{ from:"부산대역", door:"2-1" }] }] },
   { name:"가끔 가는 곳", when:"비정기", stops:[{ station:"구서역", lines:[1], exit:2 }] }
 ];
 const q = s => encodeURIComponent(`${s.station} ${s.exit}번출구`);
@@ -71,6 +74,7 @@ const stop = s => `
       <a href="https://map.kakao.com/link/search/${q(s)}" target="_blank" rel="noopener">카카오맵</a>
       <a href="https://map.naver.com/p/search/${q(s)}" target="_blank" rel="noopener">네이버</a>
     </span>
+    ${s.fast ? `<div class="fast">${s.fast.map(f => `<span>${f.from}에서 타면 빠른하차<b>${f.door}</b></span>`).join("")}</div>` : ""}
   </div>`;
 document.getElementById("list").outerHTML = PLACES.map(p => `
   <section class="card">
